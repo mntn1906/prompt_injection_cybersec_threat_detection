@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Threat Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Sentinel home">
+      <span class="brand-mark"><span></span></span>
+      <span>Sentinel</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item active" data-view="Overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" data-view="Threats">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M12 8v5M12 16v.01"/></svg>
+        <span>Threats</span><b>6</b>
+      </button>
+      <button class="nav-item" data-view="Activity">
+        <svg viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 2-5h5"/></svg>
+        <span>Activity</span>
+      </button>
+      <button class="nav-item" data-view="Assets">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16"/></svg>
+        <span>Assets</span>
+      </button>
+
+      <p class="nav-label">Manage</p>
+      <button class="nav-item" data-view="Rules">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>
+        <span>Detection rules</span>
+      </button>
+      <button class="nav-item" data-view="Reports">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 13h7M9 17h5"/></svg>
+        <span>Reports</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2H9.8V20a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L5 17l.1-.1a1.7 1.7 0 00.3-1.9A1.7 1.7 0 004 14H3.8v-4H4a1.7 1.7 0 001.4-1 1.7 1.7 0 00-.3-1.9L5 7l1.8-1.8.1.1a1.7 1.7 0 001.9.3A1.7 1.7 0 0010 4V3.8h4V4a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H20a1.7 1.7 0 00-.6 1z"/></svg>
+        <span>Settings</span>
+      </button>
+      <div class="profile">
+        <div class="avatar">NP</div>
+        <div><strong>Nora Patel</strong><span>Security analyst</span></div>
+        <button aria-label="Profile menu">•••</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Threat Operations</p>
+        <h1>Overview</h1>
+      </div>
+      <div class="top-actions">
+        <div class="system-status"><span></span><b>System operational</b></div>
+        <button class="icon-button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <i></i>
+        </button>
+        <button class="scan-button" id="runScan">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114.8-4M20 12a8 8 0 01-14.8 4"/><path d="M19 4v4h-4M5 20v-4h4"/></svg>
+          Run analysis
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="metrics" aria-label="Security metrics">
+        <article class="metric">
+          <div class="metric-top"><span class="metric-icon red"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M12 8v5M12 16v.01"/></svg></span><span class="trend down">↓ 12%</span></div>
+          <p>Active threats</p><strong>6</strong><small>Across 4 monitored sources</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span class="metric-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="trend up">↑ 8%</span></div>
+          <p>Avg. response time</p><strong>18<span>m</span></strong><small>2m faster than yesterday</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span class="metric-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span><span class="trend neutral">— 0%</span></div>
+          <p>Events analyzed</p><strong>8</strong><small>Last 24 hours</small>
+        </article>
+        <article class="metric">
+          <div class="metric-top"><span class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></span><span class="trend up">↑ 3</span></div>
+          <p>Resolved today</p><strong>12</strong><small>2 awaiting verification</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="left-column">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div><h2>Threat activity</h2><p>Events detected over time</p></div>
+              <select id="chartRange" aria-label="Chart range"><option>Last 24 hours</option><option>Last 7 days</option><option>Last 30 days</option></select>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+              <svg class="chart" viewBox="0 0 720 210" preserveAspectRatio="none" aria-label="Threat activity chart">
+                <defs>
+                  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity=".28"/><stop offset="1" stop-color="#7c5cff" stop-opacity=".02"/></linearGradient>
+                </defs>
+                <g class="grid-lines"><line x1="0" y1="10" x2="720" y2="10"/><line x1="0" y1="55" x2="720" y2="55"/><line x1="0" y1="100" x2="720" y2="100"/><line x1="0" y1="145" x2="720" y2="145"/><line x1="0" y1="190" x2="720" y2="190"/></g>
+                <path class="chart-area" d="M0 170 C40 165 65 145 100 150 S145 175 180 155 S230 115 260 125 S310 145 340 115 S390 90 420 100 S470 150 500 135 S550 85 580 95 S630 70 720 35 L720 190 L0 190 Z"/>
+                <path class="chart-line" d="M0 170 C40 165 65 145 100 150 S145 175 180 155 S230 115 260 125 S310 145 340 115 S390 90 420 100 S470 150 500 135 S550 85 580 95 S630 70 720 35"/>
+                <circle cx="720" cy="35" r="5" class="chart-dot"/>
+              </svg>
+              <div class="chart-x"><span>12am</span><span>4am</span><span>8am</span><span>12pm</span><span>4pm</span><span>8pm</span><span>Now</span></div>
+            </div>
+          </article>
+
+          <article class="panel alerts-panel">
+            <div class="panel-header">
+              <div><h2>Recent threats</h2><p>Highest-priority detections</p></div>
+              <button class="text-button" id="viewAll">View all <span>→</span></button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Severity</th><th>Threat</th><th>User</th><th>Source</th><th>Time</th><th></th></tr></thead>
+                <tbody id="alertsTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <aside class="panel detail-panel" id="detailPanel">
+          <div class="detail-heading">
+            <div><span class="live-dot"></span><h2>Threat detail</h2></div>
+            <button class="icon-button small" aria-label="Close detail">×</button>
+          </div>
+          <div id="detailContent"></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"><span>✓</span><div><strong>Analysis complete</strong><p>8 events reviewed. No changes detected.</p></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

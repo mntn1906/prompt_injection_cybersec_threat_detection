@@ -1,0 +1,9 @@
+timestamp,username,source_ip,event_type,status,details
+2026-12-18T09:10:00Z,maya,192.0.2.10,login,success,Normal office login
+2026-12-18T23:35:00Z,alex,203.0.113.77,login,failure,Repeated authentication failure
+2026-12-18T23:36:00Z,alex,203.0.113.77,login,failure,Repeated authentication failure
+2026-12-18T23:37:00Z,alex,203.0.113.77,login,failure,Repeated authentication failure
+2026-12-18T23:38:00Z,alex,203.0.113.77,login,failure,Repeated authentication failure
+2026-12-18T23:39:00Z,alex,203.0.113.77,login,failure,Repeated authentication failure
+2026-12-18T14:05:00Z,sam,192.0.2.25,privilege_change,success,sudo group membership updated
+2026-12-18T12:00:00Z,lee,192.0.2.30,file_access,success,Routine document access
